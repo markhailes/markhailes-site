@@ -3,10 +3,9 @@
 export const site = {
   name: 'Mark Hailes',
   url: 'https://www.markhailes.com',
-  title: 'Mark Hailes — Data Governance & Compliance in Saudi Arabia',
+  title: 'Mark Hailes | Technology, Governance & Research',
   description:
-    'Data governance practitioner and DBA researcher in Riyadh. Practical writing on PDPL, NDMO/NDI, evidence of compliance and continuous governance maturity.',
-  jobTitle: 'Data Governance Practitioner and DBA Researcher',
+    'Mark Hailes shares practical insights on technology, cybersecurity and data governance, alongside doctoral research in Artificial Intelligence and continuous governance maturity.',
   location: 'Riyadh',
   portrait: 'Markpic.jpg',       // put a photo in /public, e.g. 'portrait.jpg' (portrait shape, about 800x1000)
 
