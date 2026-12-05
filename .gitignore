@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+.obsidian/workspace*.json
+.ignore
+# Local AI configuration
+.claude/

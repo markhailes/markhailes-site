@@ -1,0 +1,19 @@
+---
+import { fmtDate, type Post } from '../lib/posts';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={`/writing/${p.id}`}>
+        <span class="label"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time></span>
+        <div>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ul>

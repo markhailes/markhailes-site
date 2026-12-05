@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import GovernanceLoop from '../components/GovernanceLoop.astro';
+import PostList from '../components/PostList.astro';
+import Contact from '../components/Contact.astro';
+import { getPosts, readingTime } from '../lib/posts';
+import { site } from '../site.config';
+
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="roles label"><span>Technology practitioner</span><span>Doctoral researcher</span><span>Writer</span></div>
+        <h1>Technology is easy. <em>Governance is hard.</em></h1>
+        <span class="ar" lang="ar">التقنية سهلة. الحوكمة هي الصعبة.</span>
+        <p class="lede">I've spent much of my career working with organisations across North America, the UK, the Middle East and Asia, tackling challenges in technology, cybersecurity and governance. My interest has increasingly shifted towards understanding why governance programmes succeed or fail, and how organisations can demonstrate that they're actually working. Today, I combine practical experience with doctoral research in Artificial Intelligence, investigating continuous data governance maturity.</p>
+        <div class="btns">
+          <a class="btn primary" href="/writing">Read the writing</a>
+          <a class="btn" href="/research">Follow the research</a>
+        </div>
+      </div>
+      <GovernanceLoop />
+    </div>
+  </section>
+
+  <div class="path">
+    <div class="wrap path-row">
+      <div class="years">20+ years<small>North America - UK - Middle East - Asia</small></div>
+      <ol aria-label="Career path">
+        <li>Infrastructure</li>
+        <li>Cybersecurity</li>
+        <li>Service management</li>
+        <li>Data governance</li>
+        <li class="now">Regulatory compliance</li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="writing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="label">Writing</span>
+          <h2>Lessons from the field</h2>
+        </div>
+        <p>Practical observations on technology, data governance, cybersecurity and organisational change, drawn from years of professional experience and ongoing research.</p>
+      </div>
+
+      {featured && (
+        <a class="feature" href={`/writing/${featured.id}`}>
+          <div class="txt">
+            <span class="label">Featured essay · {readingTime(featured.body)} min read</span>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.description}</p>
+            <span class="more">Read the essay →</span>
+          </div>
+          <div class="quote" aria-hidden="true">
+            <span>A policy exists.</span>
+            <span>A framework has been implemented.</span>
+            <span>The boxes are ticked.</span>
+            <strong>But is it actually governed?</strong>
+          </div>
+        </a>
+      )}
+
+      <PostList posts={rest} />
+      <a class="all-link" href="/writing">All writing →</a>
+    </div>
+  </section>
+
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      {site.portrait
+        ? <img class="portrait" src={`/${site.portrait}`} alt={`Portrait of ${site.name}`} width="320" height="400" loading="lazy" />
+        : <div class="portrait" role="img" aria-label="Portrait placeholder">MH</div>}
+      <div class="about-text">
+        <span class="label">About</span>
+        <h2>From practitioner to researcher</h2>
+        <p>I've spent more than two decades working across technology, cybersecurity and governance, with professional experience spanning North America, the UK, the Middle East and Asia.</p>
+        <p>My experience has taught me that the hardest challenges are rarely technical. They involve people, accountability and making change work in practice.</p>        
+        <p>For me, research is a natural extension of professional practice. This website brings together my experience, research and writing, with a focus on sharing practical knowledge and exploring ideas worth investigating.</p>
+        <Contact />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,16 @@
+# Old Wix addresses -> new addresses (301 = permanent, keeps Google rankings)
+/blog                 /writing     301
+/blog/*               /writing     301
+/about                /research    301
+/blank                /bookshelf   301
+
+/post/the-assurance-gap-where-the-real-compliance-risk-lives-in-saudi-arabia-today   /writing/the-assurance-gap   301
+/post/the-assurance-gap                                                               /writing/the-assurance-gap   301
+/post/what-does-evidence-of-compliance-actually-mean                                  /writing/what-does-evidence-of-compliance-actually-mean   301
+/post/most-organisations-are-measuring-the-wrong-thing-                               /writing/most-organisations-are-measuring-the-wrong-thing   301
+
+# Retired Wix template posts
+/post/regulatory-compliance-governance-lessons-from-dba-research   /writing   301
+/post/navigating-ai-governance-for-ethical-compliance               /writing   301
+/post/building-trust-in-data-governance-key-strategies              /writing   301
+/post/*                                                             /writing   301

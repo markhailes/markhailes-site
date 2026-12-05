@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+// DBA stages. status: 'done' | 'now' | 'planned'. `label` is the text shown above each stage.
+const stages = [
+  { title: 'Concept paper', text: 'The problem and the case for continuous maturity.', status: 'done', label: 'Complete' },
+  { title: 'Literature review', text: 'Existing maturity models and why they stay static.', status: 'done', label: 'Complete' },
+  { title: 'Research proposal', text: 'Research design and methodology developed.', status: 'now', label: 'Under Review' },
+  { title: 'Thesis', text: 'Findings published here as they develop.', status: 'planned', label: 'Planned' },
+];
+const interests = ['Data governance maturity', 'Continuous compliance', 'AI governance', 'Organisational change', 'Public sector governance', 'Regulatory readiness'];
+---
+<Base title="Research" description="DBA research into continuous data governance maturity for Saudi public sector organisations and the wider GCC.">
+  <section>
+    <div class="wrap">
+      <div class="sec-head page-head">
+        <div>
+          <span class="label">DBA research</span>
+          <h1>Continuous data governance maturity</h1>
+        </div>
+      </div>
+      <div class="research-grid">
+        <div>
+          <p class="rq">How can Saudi public sector organisations move from annual governance assessments to measuring and sustaining maturity continuously?</p>
+          <div class="research-body">
+            <p>Most governance maturity models provide a snapshot in time. Regulations, technology and business priorities keep changing between those snapshots, and so does how well controls actually work.</p>
+            <p>I'm currently undertaking a Doctor of Business Administration (DBA) in Artificial Intelligence at SSBM Geneva. My research focuses on developing and evaluating a Continuous Data Governance Maturity Framework.</p>
+            <p>The framework is the subject of the research and evaluation, independent of any particular software platform. Technology may support its implementation, but the research examines the framework's effectiveness rather than the capabilities of the supporting tools.</p>
+          </div>
+          <div class="tags">{interests.map((t) => <span>{t}</span>)}</div>
+        </div>
+        <div>
+          <span class="label" style="display:block;margin-bottom:1.4rem">Where the research is</span>
+          <ol class="stages">
+            {stages.map((s) => (
+              <li class={s.status}>
+                <span class="label">{s.label}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

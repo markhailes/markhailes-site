@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { shelf } from '../data/books';
+---
+<Base title="Bookshelf" description="Books that have challenged my assumptions, influenced my research or changed the way I think about organisations, technology and people.">
+  <section>
+    <div class="wrap">
+      <div class="sec-head page-head">
+        <div>
+          <span class="label">Bookshelf</span>
+          <h1>Books that changed how I think</h1>
+        </div>
+        <p>Books that have challenged my assumptions, influenced my research or changed the way I think about organisations, technology and people.</p>
+      </div>
+      <div class="shelf-groups">
+        {shelf.map((g) => (
+          <div>
+            <h2>{g.group}</h2>
+            <ul class="books">
+              {g.books.map((b) => (
+                <li><b>{b.title}</b><small>{b.author}</small><p>{b.note}</p></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

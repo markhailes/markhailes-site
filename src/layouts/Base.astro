@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  image?: string;
+}
+const { title, description = site.description, type = 'website', published, image = '/og.png' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/writing', label: 'Writing' },
+  { href: '/research', label: 'Research' },
+  { href: '/publications', label: 'Publications' },
+  { href: '/#about', label: 'About' },
+];
+const sameAs = [site.linkedin].filter(Boolean);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: site.jobTitle,
+  address: { '@type': 'PostalAddress', addressLocality: site.location, addressCountry: 'SA' },
+  ...(sameAs.length ? { sameAs } : {}),
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title={`${site.name} — Writing`} href="/rss.xml">
+  <meta property="og:type" content={type}>
+  <meta property="og:title" content={title ?? site.title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:site_name" content={site.name}>
+  <meta property="og:image" content={new URL(image, Astro.site).href}>
+  <meta name="twitter:card" content="summary_large_image">
+  {published && <meta property="article:published_time" content={published.toISOString()}>}
+  <meta name="theme-color" content="#EDF1EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B141E" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400&display=swap">
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="/"><i>MH</i>{site.name}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlist" id="menuBtn">Menu</button>
+      <ul id="navlist">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+      <a class="cta-sm" href="/#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <span>© {new Date().getFullYear()} {site.name} · {site.location}</span>
+      <nav aria-label="Footer">
+        <a href="/writing">Writing</a>
+        <a href="/research">Research</a>
+        <a href="/bookshelf">Bookshelf</a>
+        <a href="/rss.xml">RSS</a>
+        {site.linkedin && <a href={site.linkedin} rel="me noopener">LinkedIn</a>}
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const list = document.getElementById('navlist');
+    btn?.addEventListener('click', () => {
+      const open = list?.classList.toggle('open') ?? false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    list?.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        list.classList.remove('open');
+        btn?.setAttribute('aria-expanded', 'false');
+      })
+    );
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+---
+const questions = [
+  'Could you show today who owns each critical dataset?',
+  'Has your breach procedure been tested, with records from the last 12 months?',
+  'Are your policies reviewed and approved within their stated cycle?',
+  'Is your record of processing activities current, not last year’s?',
+  'Do control owners produce evidence as part of normal work, not only before an audit?',
+  'Would you know if a control stopped working between assessments?',
+];
+---
+<section class="check" id="check">
+  <div class="wrap check-grid">
+    <div class="check-intro">
+      <span class="label">Two-minute self-check</span>
+      <h2 style="margin-top:.6rem">Could you prove compliance today?</h2>
+      <p>Six questions I ask at the start of every engagement. Answer honestly. Nothing is stored or sent anywhere.</p>
+      <div class="result" aria-live="polite">
+        <div><div class="score" id="score">0 / {questions.length}</div><div class="meter"><i id="meter"></i></div></div>
+        <div><h3 id="verdict">Answer the questions to see your result</h3><p id="verdictText">Each “yes” means you could show evidence on request, not just a document.</p></div>
+      </div>
+    </div>
+    <ol class="qs" id="qs">
+      {questions.map((q, i) => (
+        <li data-i={i}>
+          <span id={`q${i}`}>{q}</span>
+          <div class="yn" role="group" aria-labelledby={`q${i}`}>
+            <button type="button" class="y" aria-pressed="false">Yes</button>
+            <button type="button" class="n" aria-pressed="false">No</button>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const items = [...document.querySelectorAll<HTMLLIElement>('#qs li')];
+  const ans: (boolean | null)[] = items.map(() => null);
+  const $ = (id: string) => document.getElementById(id)!;
+  function update() {
+    const total = ans.length;
+    const answered = ans.filter((a) => a !== null).length;
+    const yes = ans.filter(Boolean).length;
+    $('score').textContent = `${yes} / ${total}`;
+    $('meter').style.width = `${(yes / total) * 100}%`;
+    const v = $('verdict'), t = $('verdictText');
+    if (answered < total) {
+      const left = total - answered;
+      v.textContent = `${left} question${left > 1 ? 's' : ''} to go`;
+      return;
+    }
+    if (yes <= 2) {
+      v.textContent = 'Snapshot governance';
+      t.textContent = 'Your governance is likely proven once a year. Between assessments, you are relying on assumption.';
+    } else if (yes <= 4) {
+      v.textContent = 'Partly continuous';
+      t.textContent = 'Some controls produce evidence routinely. The gaps are where audit risk lives.';
+    } else {
+      v.textContent = 'Continuous assurance';
+      t.textContent = 'You could likely prove compliance on any given day. That is rare. Keep it that way.';
+    }
+  }
+  items.forEach((li, i) => {
+    li.querySelectorAll('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        ans[i] = b.classList.contains('y');
+        li.querySelector('.y')!.setAttribute('aria-pressed', String(ans[i]));
+        li.querySelector('.n')!.setAttribute('aria-pressed', String(!ans[i]));
+        update();
+      })
+    );
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+import { site } from '../site.config';
+const hasAny = site.newsletterUrl || site.linkedin || site.email;
+---
+{hasAny && (
+  <div class="contact" id="contact">
+    {site.newsletterUrl && (
+      <>
+        <h3>Get new writing by email</h3>
+        <form action={site.newsletterUrl} method="post" target="_blank">
+          <label for="email" class="sr-only">Email address</label>
+          <input id="email" name="email" type="email" required placeholder="you@organisation.sa" autocomplete="email" />
+          <button class="btn primary" type="submit">Subscribe</button>
+        </form>
+      </>
+    )}
+    <div class="links">
+      {site.linkedin && <a href={site.linkedin} rel="me noopener">Connect on LinkedIn</a>}
+      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      <a href="/rss.xml">RSS feed</a>
+    </div>
+  </div>
+)}
+{!hasAny && <span id="contact"></span>}

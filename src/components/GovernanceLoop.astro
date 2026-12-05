@@ -1,0 +1,85 @@
+---
+// The governance loop from "How do we know governance actually happened?" (25 Nov 2026).
+// Seven stages on a circle, Evidence emphasised. Geometry computed at build time.
+const stages = ['Govern', 'Operate', 'Evidence', 'Assess', 'Act', 'Verify', 'Improve'];
+const KEY = 'Evidence';
+const cx = 260, cy = 200, r = 165, halfW = 54, halfH = 20;
+const n = stages.length;
+const rad = (d: number) => (d * Math.PI) / 180;
+const angle = (i: number) => -90 + (360 / n) * i;
+const pt = (deg: number, rr = r) => [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))];
+const f = (v: number) => v.toFixed(1);
+
+// How far along the circle each pill extends, so arcs start and stop at its edge.
+const pad = (deg: number) => {
+  const t = rad(deg);
+  const extent = halfW * Math.abs(Math.sin(t)) + halfH * Math.abs(Math.cos(t));
+  return ((extent + 7) / r) * (180 / Math.PI);
+};
+
+const nodes = stages.map((label, i) => {
+  const [x, y] = pt(angle(i));
+  return { label, x, y, key: label === KEY };
+});
+const arcs = stages.map((_, i) => {
+  const a0 = angle(i) + pad(angle(i));
+  const a1 = angle(i + 1) - pad(angle(i + 1));
+  const [x0, y0] = pt(a0);
+  const [x1, y1] = pt(a1);
+  return `M${f(x0)},${f(y0)} A${r},${r} 0 0 1 ${f(x1)},${f(y1)}`;
+});
+const orbit = `M${cx},${cy - r} A${r},${r} 0 1 1 ${cx - 0.01},${cy - r} Z`;
+const evidence = ['Logs', 'Approvals', 'Access records', 'Lineage', 'Quality metrics'];
+---
+<figure class="chart-card loop-card">
+  <div class="top">
+    <h2>The governance loop</h2>
+    <span class="label">From my writing</span>
+  </div>
+  <svg class="chart-svg" viewBox="34 8 452 378" role="img" aria-labelledby="loopTitle loopDesc">
+    <title id="loopTitle">The governance loop</title>
+    <desc id="loopDesc">A repeating cycle of seven stages: Govern, Operate, Evidence, Assess, Act, Verify, Improve, then back to Govern. Evidence is highlighted. In the centre: Can we demonstrate what happened because of it?</desc>
+    <defs>
+      <marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
+      </marker>
+    </defs>
+
+    <circle cx={cx} cy={cy} r={r} fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 5" />
+    {arcs.map((d) => <path d={d} fill="none" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#loopArrow)" />)}
+
+    <circle r="4" fill="var(--green)" class="loop-dot">
+      <animateMotion dur="16s" repeatCount="indefinite" path={orbit} />
+    </circle>
+
+    {nodes.map((nd) => (
+      <g>
+        <rect x={f(nd.x - halfW)} y={f(nd.y - halfH)} width={halfW * 2} height={halfH * 2} rx={halfH}
+          fill={nd.key ? 'var(--green)' : 'var(--surface)'}
+          stroke={nd.key ? 'var(--green)' : 'var(--ink)'} stroke-width={nd.key ? 0 : 1.4} />
+        <text class="stage" x={f(nd.x)} y={f(nd.y + 5.5)} text-anchor="middle" font-size="16" font-weight={nd.key ? 600 : 500}
+          font-family="IBM Plex Sans, Segoe UI, sans-serif" fill={nd.key ? 'var(--on-green)' : 'var(--ink)'}>{nd.label}</text>
+      </g>
+    ))}
+
+    <text text-anchor="middle" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-weight="600" font-size="22" fill="var(--ink)">
+      <tspan x={cx} y={cy - 20}>Can we demonstrate</tspan>
+      <tspan x={cx} y={cy + 8}>what happened</tspan>
+      <tspan x={cx} y={cy + 36}>because of it?</tspan>
+    </text>
+  </svg>
+
+  <figcaption class="chart-note">
+    <strong>Evidence that already exists because the process created it,</strong> not evidence assembled because an audit is approaching.
+    <ul class="loop-chips" aria-label="Examples of evidence">
+      {evidence.map((e) => <li>{e}</li>)}
+    </ul>
+    <a class="loop-link" href="/writing/how-do-we-know-governance-actually-happened">Read: How do we know governance actually happened? →</a>
+  </figcaption>
+</figure>
+
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.loop-dot').forEach((d) => d.remove());
+  }
+</script>

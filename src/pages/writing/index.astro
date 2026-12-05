@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Writing" description="Practical writing on data governance, privacy and compliance in Saudi Arabia: PDPL, NDMO/NDI, evidence of compliance and continuous assurance.">
+  <section>
+    <div class="wrap">
+      <div class="sec-head page-head">
+        <div>
+          <span class="label">Writing</span>
+          <h1>Lessons from the field</h1>
+        </div>
+        <p>Practical notes on data governance, privacy and compliance in Saudi Arabia, written from real programmes.</p>
+      </div>
+      <PostList posts={posts} />
+    </div>
+  </section>
+</Base>
